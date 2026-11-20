@@ -44,3 +44,4 @@ precmd () {
 }
 
 ##########
+export NPM_GITHUB_TOKEN="${NPM_GITHUB_TOKEN:-$(gh auth token 2>/dev/null)}"

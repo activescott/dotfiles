@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+# Launch Claude Code under the "pingpoet" profile so it uses a separate Claude
+# account/credentials from the default (`claude`), `claude-buster`, and
+# `claude-activescott`.
+#
+# See bin/claude-buster for the full explanation of how CLAUDE_CONFIG_DIR
+# redirects account-specific state (>= $HOME/.claude-pingpoet): .claude.json,
+# .credentials.json (Keychain item "Claude Code-credentials-<sha8>", where sha8 =
+# first 8 hex of sha256(<dir>), so profiles do not collide), projects/,
+# history.jsonl, sessions, todos, shell-snapshots.
+#
+# The shared, repo-managed parts (CLAUDE.md, AGENTS.md, settings.json, rules,
+# commands, hooks, skills) are symlinked into ~/.claude-pingpoet by script/setup,
+# so every profile reads the same instructions out of this repo.
+#
+# First run needs an OAuth login with the pingpoet account; Claude Code prompts
+# for it automatically because ~/.claude-pingpoet has no credentials yet.
+#
+# Note: the Claude Code background daemon is disabled whenever CLAUDE_CONFIG_DIR is
+# set, so `claude --bg` style background work is unavailable in this profile.
+
+CLAUDE_CONFIG_DIR="$HOME/.claude-pingpoet"
+export CLAUDE_CONFIG_DIR
+
+if [ ! -d "$CLAUDE_CONFIG_DIR" ]; then
+  echo "$CLAUDE_CONFIG_DIR does not exist; run script/setup in the dotfiles repo first." >&2
+  exit 1
+fi
+
+exec claude "$@"

@@ -38,13 +38,19 @@ Re-running `setup` is safe: existing symlinks are replaced, real files are backe
 
 ## Claude Code account profiles
 
-Two Claude Code accounts live side by side, selected by the `CLAUDE_CONFIG_DIR`
+Four Claude Code accounts live side by side, selected by the `CLAUDE_CONFIG_DIR`
 environment variable:
 
-| Profile  | Config dir         | How to launch                          |
-| -------- | ------------------ | -------------------------------------- |
-| personal | `~/.claude`        | `claude` (default, env var unset)       |
-| buster   | `~/.claude-buster` | `claude-buster` (from `bin/claude-buster`) |
+| Profile      | Config dir              | How to launch                                          |
+| ------------ | ----------------------- | ------------------------------------------------------ |
+| personal     | `~/.claude`             | `claude` (default, env var unset)                      |
+| buster       | `~/.claude-buster`      | `claude-buster` (from `bin/claude-buster`)              |
+| activescott  | `~/.claude-activescott` | `claude-activescott` (from `bin/claude-activescott`)    |
+| pingpoet     | `~/.claude-pingpoet`    | `claude-pingpoet` (from `bin/claude-pingpoet`)          |
+
+`script/setup` loops over `buster activescott pingpoet` and runs `setup_claude_dir`
+for each, so adding another profile means adding a `bin/claude-<name>` script,
+adding `<name>` to that loop, and adding a row above.
 
 `CLAUDE_CONFIG_DIR` is the only knob needed. Claude Code resolves its config dir
 as `process.env.CLAUDE_CONFIG_DIR ?? ~/.claude`, and derives from it:
@@ -60,11 +66,11 @@ as `process.env.CLAUDE_CONFIG_DIR ?? ~/.claude`, and derives from it:
 
 Older multi-account guides that copy `~/.claude` and move a `~/.claude/.claude.json`
 out of the way are obsolete — just create the directory and log in with the env var
-set, which `script/setup` plus `bin/claude-buster` do. The setup is adapted from
-<https://docs.runmaestro.ai/multi-claude>.
+set, which `script/setup` plus the `bin/claude-*` launchers do. The setup is adapted
+from <https://docs.runmaestro.ai/multi-claude>.
 
 Caveat: the Claude Code background daemon is disabled whenever `CLAUDE_CONFIG_DIR`
-is set, so background jobs are unavailable in the buster profile.
+is set, so background jobs are unavailable in the non-default profiles.
 
 ## Conventions
 

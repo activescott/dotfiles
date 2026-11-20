@@ -60,6 +60,7 @@
     ]
   },
   "model": "opus[1m]",
+  "disableClaudeAiConnectors": true,
   "hooks": {
     "PreToolUse": [
       {
@@ -76,7 +77,8 @@
   "enabledPlugins": {
     "pyright-lsp@claude-plugins-official": true,
     "caveman@caveman": true,
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": true,
+    "slack@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "anthropic-agent-skills": {
@@ -97,9 +99,8 @@
   "tui": "default",
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
+  "theme": "auto",
   "remoteControlAtStartup": false,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true,
-  "disableClaudeAiConnectors": true
+  "agentPushNotifEnabled": true
 }

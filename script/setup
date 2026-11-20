@@ -161,13 +161,18 @@ setup_agents_dir
 echo "\n########## Copying Claude config files... ##########"
 setup_claude_dir "$HOME/.claude"
 
-# "buster" profile: separate Claude account/credentials for a different Claude Pro
-# subscription. Launch it with ~/bin/claude-buster. First run prompts for an
-# OAuth login because ~/.claude-buster has no credentials yet.
+# Additional Claude account profiles, each with its own CLAUDE_CONFIG_DIR so it
+# authenticates to its own subscription:
+#   buster       ~/.claude-buster       launched by bin/claude-buster
+#   activescott  ~/.claude-activescott  launched by bin/claude-activescott
+#   pingpoet     ~/.claude-pingpoet     launched by bin/claude-pingpoet
+# First run of each prompts for an OAuth login because the dir has no credentials.
 # Reference: https://docs.runmaestro.ai/multi-claude (its ~/.claude/.claude.json
 # shuffle is obsolete; CLAUDE_CONFIG_DIR alone redirects state and credentials).
-echo "\n########## Setting up Claude 'buster' profile in ~/.claude-buster... ##########"
-setup_claude_dir "$HOME/.claude-buster"
+for profile in buster activescott pingpoet; do
+  echo "\n########## Setting up Claude '$profile' profile in ~/.claude-$profile... ##########"
+  setup_claude_dir "$HOME/.claude-$profile"
+done
 
 # Symlinks the repo-managed parts of an opencode config directory. opencode reads
 # ~/.config/opencode/opencode.json(c) for global config, AGENTS.md for global rules,

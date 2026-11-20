@@ -105,3 +105,4 @@ PROMPT_COMMAND='printf "\e[<u" 2>/dev/null; __git_ps1 "\[${MAGENTA}\]\u@\h\[${CO
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export NPM_GITHUB_TOKEN="${NPM_GITHUB_TOKEN:-$(gh auth token 2>/dev/null)}"
