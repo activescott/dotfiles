@@ -7,6 +7,16 @@ if [ -n "$TERM" ] && ! infocmp "$TERM" >/dev/null 2>&1; then
   export TERM=xterm-256color
 fi
 
+# Ghostty's xterm-ghostty terminfo is missing on most servers, so send
+# xterm-256color over ssh. The local TERM is left as it is.
+ssh() {
+  if [ "$TERM" = "xterm-ghostty" ]; then
+    TERM=xterm-256color command ssh "$@"
+  else
+    command ssh "$@"
+  fi
+}
+
 FALSE=
 TRUE=0
 
